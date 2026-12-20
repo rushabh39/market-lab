@@ -28,28 +28,30 @@ def _ensure_booted():
             _BOOTED = True
 
 
-class _WSGIHandler(market_app.Handler):
-    """Adapts market_app.Handler (BaseHTTPRequestHandler) to capture WSGI responses."""
+def _create_wsgi_handler(method, path, headers, body_bytes):
+    """Create a Handler adapter inside a function so Vercel does not mistake a module-level BaseHTTPRequestHandler subclass for the entrypoint."""
+    class _WSGIHandler(market_app.Handler):
+        def __init__(self):
+            self.directory = str(WEB_DIR)
+            self.command = method
+            self.path = path
+            self.request_version = "HTTP/1.1"
+            self.headers = headers
+            self.rfile = io.BytesIO(body_bytes)
+            self.wfile = io.BytesIO()
+            self._status = 200
+            self._headers = []
 
-    def __init__(self, method, path, headers, body_bytes):
-        self.directory = str(WEB_DIR)
-        self.command = method
-        self.path = path
-        self.request_version = "HTTP/1.1"
-        self.headers = headers
-        self.rfile = io.BytesIO(body_bytes)
-        self.wfile = io.BytesIO()
-        self._status = 200
-        self._headers = []
+        def send_response(self, code, message=None):
+            self._status = int(code)
 
-    def send_response(self, code, message=None):
-        self._status = int(code)
+        def send_header(self, keyword, value):
+            self._headers.append((keyword, str(value)))
 
-    def send_header(self, keyword, value):
-        self._headers.append((keyword, str(value)))
+        def end_headers(self):
+            pass
 
-    def end_headers(self):
-        pass
+    return _WSGIHandler()
 
 
 def _parse_headers(environ):
@@ -134,7 +136,7 @@ def app(environ, start_response):
         length = 0
     body_bytes = environ["wsgi.input"].read(length) if length > 0 and environ.get("wsgi.input") else b""
 
-    handler = _WSGIHandler(method, full_path, _parse_headers(environ), body_bytes)
+    handler = _create_wsgi_handler(method, full_path, _parse_headers(environ), body_bytes)
     if method == "POST":
         handler.do_POST()
     else:
