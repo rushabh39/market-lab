@@ -93,6 +93,17 @@ def app(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET").upper()
     path_only = environ.get("PATH_INFO", "/") or "/"
     query = environ.get("QUERY_STRING", "")
+    if path_only == "/api/index":
+        from urllib.parse import parse_qsl, urlencode
+        pairs = parse_qsl(query, keep_blank_values=True)
+        path_only = "/"
+        kept = []
+        for k, v in pairs:
+            if k == "__path":
+                path_only = v if v.startswith("/") else "/" + v
+            else:
+                kept.append((k, v))
+        query = urlencode(kept)
     full_path = f"{path_only}?{query}" if query else path_only
 
     # Serve static files from web/ directly
