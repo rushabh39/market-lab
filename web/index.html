@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market Lab</title>
+<title>Rushabh Treding and Technology</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
@@ -35,6 +35,11 @@ html.dark #disc{background:#050505;border-bottom-color:rgba(255,255,255,.08);col
 #theme{right:16px}
 /* Live prices source bar: always at the very top, both choices visible */
 #top{position:relative;z-index:60}          /* scrolls away with the page */
+#brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#090d16;color:#f8fafc;border-bottom:1px solid #1e293b;padding:10px 22px;font:700 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+#brand .b-left{display:flex;align-items:center;gap:10px}
+#brand .b-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;font:800 13px Inter,system-ui,sans-serif;color:#fff;box-shadow:0 2px 10px rgba(37,99,235,.4)}
+#brand .b-tag{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd;background:rgba(37,99,235,.16);border:1px solid rgba(59,130,246,.35);padding:3px 9px;border-radius:999px}
+html.dark #brand{background:#030509;border-bottom-color:rgba(255,255,255,.08)}
 #src{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#0f172a;color:#cbd5e1;font:13px Inter,system-ui,sans-serif;padding:9px 22px}
 #src .lbl{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd}
 #src .seg{display:flex;gap:8px;flex-wrap:wrap}
@@ -141,6 +146,10 @@ html.dark #lpm{--bg:#0a0c10;--bg2:#11141b;--ln:rgba(255,255,255,.1);--tx:#e8ebf1
  </div>
 </div>
 <div id="top">
+<div id="brand">
+ <div class="b-left"><span class="b-mark">RT</span><span>Rushabh Treding and Technology</span></div>
+ <span class="b-tag">Market Intelligence</span>
+</div>
 <div id="src" role="group" aria-label="Where live prices come from">
 <script>try { if (localStorage.getItem("ml-api-on") === "1") document.currentScript.parentNode.classList.add("api-on"); } catch (e) {}</script>
  <span class="lbl" id="srclbl">Live prices</span>
@@ -248,7 +257,7 @@ window.RT = {};
     const old = {}; if (shown.split("|")[0] === sel) document.querySelectorAll("#lpform input").forEach(i => old[i.name] = i.value);
     shown = key;
     if (!b) {
-      $("lpdet").innerHTML = `<h3>Free public data</h3><p>Works the moment you install Market Lab. No account, nothing to sign up for.</p>
+      $("lpdet").innerHTML = `<h3>Free public data</h3><p>Works the moment you install Rushabh Treding and Technology. No account, nothing to sign up for.</p>
         <div class="facts"><div><b>Cost</b>Free</div><div><b>Speed</b>A few seconds to a minute or more behind</div><div><b>Login</b>None</div></div>
         <h4>Where the prices come from</h4><ul><li><a href="https://finance.yahoo.com/quote/%5ENSEI/" target="_blank" rel="noopener">Yahoo Finance</a>: charts and intraday candles for NSE stocks and indices</li>
         <li><a href="https://www.nseindia.com/" target="_blank" rel="noopener">NSE India website</a>: quotes, index members, F&amp;O list, holidays and company filings</li></ul>
@@ -258,7 +267,7 @@ window.RT = {};
     }
     $("lpdet").innerHTML = `<h3><span class="lg" style="background:${b.color}">${esc(b.name[0])}</span>${esc(b.name)}</h3>
       <div class="facts"><div><b>Cost</b>${esc(b.cost)}</div><div><b>Speed</b>${esc(b.speed)}</div><div><b>Login</b>${b.daily ? "Once a day, on " + esc(b.name) + "'s website" : "Automatic, every day"}</div></div>
-      ${used && s.state === "error" ? `<div class="msg err">${esc(s.error)} Market Lab keeps trying; free data is used meanwhile.</div>` : ""}
+      ${used && s.state === "error" ? `<div class="msg err">${esc(s.error)} Rushabh Treding and Technology keeps trying; free data is used meanwhile.</div>` : ""}
       <h4>Keep these ready</h4><ul>${b.ready.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <h4>Step by step</h4><ol class="steps">${b.steps.map(x => `<li><b class="t">${x[0]}</b><span class="d">${x[1]}</span></li>`).join("")}</ol>
       <form id="lpform" autocomplete="off"><div class="fs">${b.fields.map(f => `<label>${esc(f.label)}<input name="${f.key}" type="${f.secret ? "password" : "text"}" autocomplete="${f.secret ? "new-password" : "off"}" spellcheck="false" autocapitalize="off"><small>${esc(f.hint)}</small></label>`).join("")}</div>
@@ -267,7 +276,7 @@ window.RT = {};
       ${has && b.daily ? `<button class="btn" data-do="login" type="button">Log in to ${esc(b.name)}</button>` : ""}${has && !used ? `<button class="btn" data-do="use" type="button">Use ${esc(b.name)}</button>` : ""}
       ${used ? '<button class="btn" data-do="free" type="button">Use free data instead</button>' : ""}${has ? '<button class="btn" data-do="forget" type="button">Delete my keys</button>' : ""}</div>
       ${b.daily ? `<details><summary>The page after login did not open?</summary><p>Copy the whole address from the browser's address bar (it contains a one-time code) and paste it here.</p><input id="lppaste" type="text" placeholder="http://127.0.0.1…" spellcheck="false" aria-label="Address after login"><div class="row"><button class="btn" data-do="paste" type="button">Finish login</button></div></details>` : ""}</form>
-      <p class="note">Your keys stay on <b>this computer only</b>, in <code>data/settings.json</code>. They are sent to ${esc(b.name)} and nowhere else, this page never shows them again, and the <code>data</code> folder never goes to GitHub. Market Lab only reads prices; it cannot place orders.</p>
+      <p class="note">Your keys stay on <b>this computer only</b>, in <code>data/settings.json</code>. They are sent to ${esc(b.name)} and nowhere else, this page never shows them again, and the <code>data</code> folder never goes to GitHub. Rushabh Treding and Technology only reads prices; it cannot place orders.</p>
       <p class="note">${b.tested ? "Tested with a real account." : `New: built from ${esc(b.name)}'s API documentation, not yet tested with a real account. If something does not work, please open an issue on GitHub (never post your keys there).`} <a href="${b.docs}" target="_blank" rel="noopener">${esc(b.name)} API documentation</a></p>`;
     document.querySelectorAll("#lpform input").forEach(i => { if (old[i.name]) i.value = old[i.name]; });
   }

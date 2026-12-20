@@ -1,4 +1,4 @@
-"""Vercel WSGI entrypoint for Market Lab."""
+"""Vercel WSGI entrypoint for Rushabh Treding and Technology."""
 import io
 import mimetypes
 import sys
