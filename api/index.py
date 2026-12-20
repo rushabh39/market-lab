@@ -94,9 +94,10 @@ def app(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET").upper()
     path_only = environ.get("PATH_INFO", "/") or "/"
     query = environ.get("QUERY_STRING", "")
-    if path_only in ("/api/index", "/api/index.py") or path_only.startswith("/api/index/"):
-        from urllib.parse import parse_qsl, urlencode
-        pairs = parse_qsl(query, keep_blank_values=True)
+    from urllib.parse import parse_qsl, urlencode
+    pairs = parse_qsl(query, keep_blank_values=True)
+    has_rewritten_path = any(k == "__path" for k, _ in pairs)
+    if has_rewritten_path or path_only in ("/api/index", "/api/index.py", "/api", "/api/") or path_only.startswith("/api/index/"):
         path_only = "/"
         kept = []
         for k, v in pairs:
@@ -106,6 +107,7 @@ def app(environ, start_response):
                 kept.append((k, v))
         query = urlencode(kept)
     full_path = f"{path_only}?{query}" if query else path_only
+    print(f"WSGI: {method} PATH_INFO={environ.get('PATH_INFO')!r} QS={environ.get('QUERY_STRING')!r} -> {full_path!r}", flush=True)
 
     # Serve static files from web/ directly
     if method in ("GET", "HEAD") and not path_only.startswith("/api/") and not (
