@@ -32,6 +32,7 @@ class _WSGIHandler(market_app.Handler):
     """Adapts market_app.Handler (BaseHTTPRequestHandler) to capture WSGI responses."""
 
     def __init__(self, method, path, headers, body_bytes):
+        self.directory = str(WEB_DIR)
         self.command = method
         self.path = path
         self.request_version = "HTTP/1.1"
@@ -93,7 +94,7 @@ def app(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET").upper()
     path_only = environ.get("PATH_INFO", "/") or "/"
     query = environ.get("QUERY_STRING", "")
-    if path_only == "/api/index":
+    if path_only in ("/api/index", "/api/index.py") or path_only.startswith("/api/index/"):
         from urllib.parse import parse_qsl, urlencode
         pairs = parse_qsl(query, keep_blank_values=True)
         path_only = "/"
