@@ -556,7 +556,10 @@ class Handler(SimpleHTTPRequestHandler):
 
 def boot():
     log = lambda m: print(m, flush=True)
-    U.U["list"] = U.nifty500()
+    try:
+        U.U["list"] = U.nifty500()
+    except Exception as e:
+        log(f"nifty500: {e}")
     if U.CLS.exists():
         U.U["cls"] = json.loads(U.CLS.read_text())
     threading.Thread(target=L.run, kwargs={"log": log}, daemon=True).start()

@@ -1,5 +1,6 @@
 """NSE clock in IST (hours, holidays) and plain HTTP helpers shared by the app."""
 import json
+import os
 import time
 import urllib.parse
 import urllib.request
@@ -11,8 +12,9 @@ import pandas as pd
 
 IST = ZoneInfo("Asia/Kolkata")
 UA = {"User-Agent": "Mozilla/5.0"}
-DATA = Path(__file__).resolve().parent.parent / "data"
-DATA.mkdir(exist_ok=True)
+_DEFAULT_DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path("/tmp/market-lab-data") if (os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")) else _DEFAULT_DATA
+DATA.mkdir(parents=True, exist_ok=True)
 HOLI = DATA / "holidays.json"
 
 
